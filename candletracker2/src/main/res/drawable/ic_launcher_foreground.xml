@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Camera viewfinder corners in Stock Clock One vivid cyan -->
+    <path
+        android:strokeColor="#47ADD5"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M 28,39 L 28,28 L 39,28 M 80,39 L 80,28 L 69,28 M 28,69 L 28,80 L 39,80 M 80,69 L 80,80 L 69,80" />
+
+    <!-- Bullish Candlestick (Left) in Stock Clock One Gain green -->
+    <path
+        android:fillColor="#2CF59B"
+        android:strokeColor="#2CF59B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M 44,29 L 44,79" />
+    <path
+        android:fillColor="#2CF59B"
+        android:pathData="M 38.5,40 h 11 v 25 h -11 z" />
+
+    <!-- Bearish Candlestick (Right) in Stock Clock One Loss coral-red -->
+    <path
+        android:fillColor="#FF6B78"
+        android:strokeColor="#FF6B78"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M 64,33 L 64,75" />
+    <path
+        android:fillColor="#FF6B78"
+        android:pathData="M 58.5,46 h 11 v 21 h -11 z" />
+
+    <!-- Center candle-bar gold reticle dot (#FFCC00) -->
+    <path
+        android:fillColor="#FFCC00"
+        android:pathData="M 54,51 A 3,3 0 1,1 53.99,51 Z" />
+</vector>
