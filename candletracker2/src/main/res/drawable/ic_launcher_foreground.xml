@@ -3,14 +3,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Camera viewfinder corners in Stock Clock One vivid cyan -->
+    <!-- Camera viewfinder corners in vivid cyan -->
     <path
         android:strokeColor="#47ADD5"
         android:strokeWidth="3.5"
         android:strokeLineCap="round"
         android:pathData="M 28,39 L 28,28 L 39,28 M 80,39 L 80,28 L 69,28 M 28,69 L 28,80 L 39,80 M 80,69 L 80,80 L 69,80" />
 
-    <!-- Bullish Candlestick (Left) in Stock Clock One Gain green -->
+    <!-- Bullish Candlestick (Left) in Gain green -->
     <path
         android:fillColor="#2CF59B"
         android:strokeColor="#2CF59B"
@@ -21,7 +21,7 @@
         android:fillColor="#2CF59B"
         android:pathData="M 38.5,40 h 11 v 25 h -11 z" />
 
-    <!-- Bearish Candlestick (Right) in Stock Clock One Loss coral-red -->
+    <!-- Bearish Candlestick (Right) in Loss coral-red -->
     <path
         android:fillColor="#FF6B78"
         android:strokeColor="#FF6B78"

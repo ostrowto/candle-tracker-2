@@ -6,9 +6,9 @@
   <a href="README.pl.md">🇵🇱 Polski</a>
 </p>
 
-**Optical candlestick and broker execution auditor for Android — built with Kotlin, Jetpack Compose, CameraX, and Google ML Kit OCR, restyled in the high-contrast Federal Standard Blue design language of [Stock Clock One](https://github.com/ostrowto/stock-clock-one).**
+**Optical candlestick and broker execution auditor for Android — built with Kotlin, Jetpack Compose, CameraX, and Google ML Kit OCR, designed in a high-contrast Federal Standard Blue visual theme.**
 
-Point a spare phone running Candle Tracker 2 at another device's trading chart (`Trading 212`, `Revolut`, `XTB`, `TradingView`, and others) to verify candle close timing against reference exchange time, detect freezes, blackouts, and security lock prompts, trigger hands-free voice snapshots, and export annotated portrait evidence cards by email.
+**Two devices are required:** open your trading chart (`Trading 212`, `Revolut`, `XTB`, `TradingView`, and others) on one device (**second phone, tablet, or PC monitor**), then hold or mount a **second Android phone running Candle Tracker 2 at a slight angle above that screen**. The app verifies candle close timing against reference exchange time, detects freezes, blackouts, and security lock prompts, triggers hands-free voice snapshots, and exports annotated portrait evidence cards by email.
 
 > **100% English UI** — all HUD labels, wizard prompts, alerts, and exported audit reports inside the app are written in English.
 
@@ -16,10 +16,26 @@ Point a spare phone running Candle Tracker 2 at another device's trading chart (
 
 ---
 
+## 📐 How It Works — Two-Device Setup (Required)
+
+Candle Tracker 2 observes another display **optically through the rear camera** (it never reads, hooks into, or modifies your broker app). To use it properly, you need **two separate devices**:
+
+1. **Device 1 — Chart Screen:** a second smartphone, tablet, or desktop/laptop monitor showing the live candlestick chart with the asset name / broker header visible at the top.
+2. **Device 2 — Auditor Phone:** an Android phone running **Candle Tracker 2**, held or placed on a small desk stand/tripod **at a slight angle** above the chart screen.
+
+### Positioning Tips
+
+- **Slight angle (recommended ~15°–30°):** tilt the auditor phone slightly over the second phone, tablet, or monitor instead of holding it flat and straight above the glass. This reduces screen glare, mirror reflections, and overhead lamp hotspots.
+- **Distance & framing:** keep the whole header bar visible during **Step 1 (OCR)** so the camera can read the ticker and broker automatically, then frame the **rightmost developing candlestick** inside the targeting reticle for tracking.
+- **Brightness & orientation:** set the target screen to comfortable brightness, disable auto-sleep on the chart device, and keep the auditor phone steady (a cheap flexible phone arm or mini tripod works best for 5–25 minute audits).
+- **Avoid moiré / flicker:** if wavy lines appear on a PC monitor, shift the distance or tilt angle by a few degrees until the candle edges look crisp.
+
+---
+
 ## ✨ What's New in Candle Tracker 2
 
-- **Stock Clock One Visual & Ergonomic Restyle (`CandleTrackerTheme.kt`):**
-  - Replaces the legacy dark/neon-green theme with the exact **Federal Standard Safety / Highway / Coast Guard Blue** palette (`#004472` DoT Highway Blue backdrop, `#0F4267` Handicap Blue wells, `#09568D` OSHA Safety Blue cards/dialogs, `#0090C7` / `#47ADD5` vivid cyan accents, `#FFCC00` candle gold, `#2CF59B` bullish gain, `#FF6B78` bearish coral).
+- **Federal Standard Blue Design & Ergonomics (`CandleTrackerTheme.kt`):**
+  - High-contrast **Federal Standard Safety / Highway / Coast Guard Blue** palette (`#004472` DoT Highway Blue backdrop, `#0F4267` Handicap Blue wells, `#09568D` OSHA Safety Blue cards/dialogs, `#0090C7` / `#47ADD5` vivid cyan accents, `#FFCC00` candle gold, `#2CF59B` bullish gain, `#FF6B78` bearish coral).
   - Consistent `20.dp` rounded modal dialogs with `1.5.dp` `#0090C7` cyan borders, uniform `42.dp` quick-action control chips, and edge-to-edge `statusBarsPadding` / `navigationBarsPadding`.
   - Clean adaptive launcher icon styled in matching blue with gold center reticle dot and green/coral candlesticks.
 - **Refined Setup Wizard & Viewfinder Ergonomics:**
@@ -85,7 +101,7 @@ flowchart TD
 
 ### Project Layout
 
-- `candletracker2/src/main/java/com/example/candletracker2/CandleTrackerTheme.kt` — `CtColors` palette & Material 3 theme matching Stock Clock One.
+- `candletracker2/src/main/java/com/example/candletracker2/CandleTrackerTheme.kt` — `CtColors` Federal Standard Blue palette & Material 3 theme.
 - `candletracker2/src/main/java/com/example/candletracker2/MainActivity.kt` — CameraX pipeline, ML Kit OCR parser, 4-step wizard, dual vertical timers, voice listener, annotated photo exporter, email report card, and Compose HUD.
 - `candletracker2/src/main/res/drawable/ic_launcher_*.xml` — Adaptive launcher icon in DoT Highway Blue, cyan reticle, green/coral candles, and gold center dot.
 - `candletracker2/src/main/res/xml/file_paths.xml` — `FileProvider` sharing paths for audit report attachments.
@@ -141,7 +157,7 @@ Verified build, installation, permission grant, cold launch, and zero-crash runt
 
 ## 🔗 Related Projects
 
-- **[stock-clock-one](https://github.com/ostrowto/stock-clock-one)** — Always-on NTP-synchronized market clock & live NASDAQ/GPW monitor (origin of Candle Tracker 2's visual design language).
+- **[stock-clock-one](https://github.com/ostrowto/stock-clock-one)** — Always-on NTP-synchronized market clock & live NASDAQ/GPW monitor.
 - **[atomic-clock5](https://github.com/ostrowto/atomic-clock5)** — Multi-language (`EN | DE | PL`) NTP wall clock with 16 German states support.
 - **[atomic-clock6-weather](https://github.com/ostrowto/atomic-clock6-weather)** — Atomic NTP clock with live weather & regional holidays.
 - **[lg-tv-clock5](https://github.com/ostrowto/lg-tv-clock5)** — LG webOS TV full-screen atomic clock (`IPK`).

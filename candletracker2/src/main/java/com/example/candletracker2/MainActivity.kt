@@ -131,7 +131,7 @@ import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.sin
 
-// Theme Colors mapped identically to Stock Clock One Federal Standard Blue system
+// Theme Colors mapped to Federal Standard Blue system
 val DarkBackground = CtColors.NavyDeep
 val NeonGreen = CtColors.Gain
 val StockGreen = CtColors.Gain
@@ -755,7 +755,7 @@ fun generateAndSendEmailReport(
             val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
             val canvas = android.graphics.Canvas(bitmap)
 
-            // Background (Stock Clock One DoT Highway Blue card)
+            // Background (DoT Highway Blue card)
             val bgPaint = Paint().apply { color = android.graphics.Color.parseColor("#004472") }
             canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), bgPaint)
 
@@ -2014,7 +2014,7 @@ fun CandleTrackerApp() {
                 .statusBarsPadding()
                 .padding(top = 8.dp, start = 12.dp, end = 12.dp)
         ) {
-            // Compact Stock Clock One-style brand header row
+            // Compact brand header row
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

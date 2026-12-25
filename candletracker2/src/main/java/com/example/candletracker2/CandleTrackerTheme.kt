@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * High-contrast Federal Standard Safety / Highway / Coast Guard Blue palette
- * aligned identically with Stock Clock One for consistent ergonomics across devices.
+ * for clear readability over live camera previews and indoor/desk lighting.
  */
 object CtColors {
     // High-contrast crisp foreground whites / pale blues on deep blue cards
@@ -53,7 +53,7 @@ object CtColors {
     val AlertPurple = Color(0xFFD0A8FF)
     val AlertPurpleBg = Color(0xFF3A245E)
 
-    // Candle bar colors matching Stock Clock One: yellow #FFCC00 -> red #E32934 in final 10%
+    // Timer/candle bar colors: yellow #FFCC00 -> red #E32934 in final 10%
     val CandleYellow = Color(0xFFFFCC00)
     val CandleRed = Color(0xFFE32934)
     val CandleDarkText = Color(0xFF00243F)

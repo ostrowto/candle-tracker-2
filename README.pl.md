@@ -6,9 +6,9 @@
   <strong>🇵🇱 Polski</strong>
 </p>
 
-**Optyczny audytor świec i egzekucji brokera dla Androida — napisany w Kotlin, Jetpack Compose, CameraX i Google ML Kit OCR, w pełni przebudowany w kontrastowej stylistyce Federal Standard Blue z aplikacji [Stock Clock One](https://github.com/ostrowto/stock-clock-one).**
+**Optyczny audytor świec i egzekucji brokera dla Androida — napisany w Kotlin, Jetpack Compose, CameraX i Google ML Kit OCR, utrzymany w kontrastowej stylistyce Federal Standard Blue.**
 
-Ustaw drugi telefon z uruchomionym Candle Tracker 2 na wykres giełdowy na pierwszym urządzeniu (`Trading 212`, `Revolut`, `XTB`, `TradingView` i inne), aby weryfikować czas zamykania świec względem czasu referencyjnego giełdy, wykrywać zawieszenia, wygaszenia ekranu i monity blokady, wykonywać zdjęcia głosowo bez dotykania telefonu oraz eksportować opisane raporty dowodowe e-mailem.
+**Wymagane są 2 urządzenia:** otwórz wykres giełdowy (`Trading 212`, `Revolut`, `XTB`, `TradingView` i inne) na pierwszym urządzeniu (**drugi telefon, tablet lub monitor komputera**), a następnie trzymaj albo zamocuj **osobny telefon z uruchomionym Candle Tracker 2 pod lekkim kątem nad tym ekranem**. Aplikacja weryfikuje czas zamykania świec względem czasu referencyjnego giełdy, wykrywa zawieszenia, wygaszenia ekranu i monity blokady, wykonuje zdjęcia głosowo bez dotykania telefonu oraz eksportuje opisane raporty dowodowe e-mailem.
 
 > **W 100% angielski interfejs w aplikacji** — wszystkie etykiety HUD, kroki kreatora, alerty i wygenerowane raporty wewnątrz aplikacji są w języku angielskim.
 
@@ -16,10 +16,26 @@ Ustaw drugi telefon z uruchomionym Candle Tracker 2 na wykres giełdowy na pierw
 
 ---
 
+## 📐 Jak to działa — konfiguracja z dwoma urządzeniami (wymagane)
+
+Candle Tracker 2 obserwuje inny wyświetlacz **wyłącznie optycznie przez tylną kamerę** (nie ingeruje w aplikację brokera i nie odczytuje z niej danych systemowo). Do prawidłowego działania potrzebne są **2 osobne urządzenia**:
+
+1. **Urządzenie 1 — ekran z wykresem:** drugi telefon, tablet albo monitor komputera/laptopa z otwartym wykresem świecowym oraz widocznym górnym paskiem nazwy instrumentu i brokera.
+2. **Urządzenie 2 — telefon audytujący:** telefon z Androidem z uruchomionym **Candle Tracker 2**, trzymany w ręku lub zamocowany na małym statywie/uchwycie **pod lekkim kątem** nad ekranem z wykresem.
+
+### Wskazówki ustawienia
+
+- **Lekki kąt (zalecane ok. 15°–30°):** pochyl telefon audytujący lekko nad drugim telefonem, tabletem lub monitorem zamiast trzymać go idealnie płasko i prostopadle nad szkłem. Dzięki temu unikasz odbić lamp, refleksów i efektu lustra na ekranie.
+- **Odległość i kadr:** w **Kroku 1 (OCR)** w kadrze musi być widoczny cały górny pasek, aby kamera rozpoznała ticker i brokera. Następnie ustaw celownik na **prawą, aktualnie tworzącą się świecę**.
+- **Jasność i brak wygaszania:** ustaw wygodną jasność na ekranie z wykresem, wyłącz jego automatyczne usypianie i ustabilizuj telefon audytujący (przy audytach 5–25 minut najlepiej sprawdza się mały statyw lub ramię na biurko).
+- **Brak prążków (efekt mory):** jeśli na monitorze komputera pojawią się faliste paski, zmień nieco odległość lub kąt nachylenia, aż krawędzie świec będą ostre.
+
+---
+
 ## ✨ Co nowego w Candle Tracker 2
 
-- **Pełna stylizacja i ergonomia jak w Stock Clock One (`CandleTrackerTheme.kt`):**
-  - Zastępuje dawną czarno-neonową paletę dokładną kolorystyką **Federal Standard Safety / Highway / Coast Guard Blue** (`#004472` tło, `#0F4267` wgłębienia, `#09568D` karty i dialogi, `#0090C7` / `#47ADD5` cyjanowe akcenty, `#FFCC00` złoto świecy, `#2CF59B` zieleń wzrostu, `#FF6B78` koral spadku).
+- **Stylistyka i ergonomia Federal Standard Blue (`CandleTrackerTheme.kt`):**
+  - Kontrastowa paleta **Federal Standard Safety / Highway / Coast Guard Blue** (`#004472` tło, `#0F4267` wgłębienia, `#09568D` karty i dialogi, `#0090C7` / `#47ADD5` cyjanowe akcenty, `#FFCC00` złoto świecy, `#2CF59B` zieleń wzrostu, `#FF6B78` koral spadku).
   - Spójne zaokrąglone okna dialogowe (`20.dp`) z cyjanową ramką `1.5.dp` (`#0090C7`), równe przyciski szybkiego sterowania (`42.dp`) oraz czyste odstępy od pasków systemowych (`statusBarsPadding` / `navigationBarsPadding`).
   - Nowa adaptacyjna ikona aplikacji w odcieniach błękitu z cyjanowym celownikiem, złotą kropką środka oraz zieloną i koralową świecą.
 - **Poprawiony kreator kalibracji i celownik:**
@@ -85,7 +101,7 @@ flowchart TD
 
 ### Struktura projektu
 
-- `candletracker2/src/main/java/com/example/candletracker2/CandleTrackerTheme.kt` — paleta `CtColors` i motyw Material 3 zgodny ze Stock Clock One.
+- `candletracker2/src/main/java/com/example/candletracker2/CandleTrackerTheme.kt` — paleta `CtColors` Federal Standard Blue i motyw Material 3.
 - `candletracker2/src/main/java/com/example/candletracker2/MainActivity.kt` — obsługa CameraX, parser ML Kit OCR, 4-etapowy kreator, podwójne timery, nasłuch głosowy, oznaczanie zdjęć, karta raportu e-mail i interfejs Compose.
 - `candletracker2/src/main/res/drawable/ic_launcher_*.xml` — adaptacyjna ikona w kolorze Highway Blue z cyjanowym celownikiem, złotą kropką oraz zieloną i koralową świecą.
 - `candletracker2/src/main/res/xml/file_paths.xml` — ścieżki `FileProvider` do załączników raportu.
@@ -141,7 +157,7 @@ Kompilacja, instalacja, nadanie uprawnień, zimny start i praca bez błędów zo
 
 ## 🔗 Powiązane projekty
 
-- **[stock-clock-one](https://github.com/ostrowto/stock-clock-one)** — całodobowy zegar giełdowy NTP i monitor NASDAQ/GPW (źródło stylistyki Candle Tracker 2).
+- **[stock-clock-one](https://github.com/ostrowto/stock-clock-one)** — całodobowy zegar giełdowy NTP i monitor NASDAQ/GPW.
 - **[atomic-clock5](https://github.com/ostrowto/atomic-clock5)** — wielojęzyczny (`EN | DE | PL`) zegar ścienny NTP z obsługą 16 landów Niemiec.
 - **[atomic-clock6-weather](https://github.com/ostrowto/atomic-clock6-weather)** — zegar atomowy NTP z pogodą i regionalnymi świętami.
 - **[lg-tv-clock5](https://github.com/ostrowto/lg-tv-clock5)** — pełnoekranowy zegar atomowy na LG webOS TV (`IPK`).

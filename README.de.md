@@ -6,9 +6,9 @@
   <a href="README.pl.md">🇵🇱 Polski</a>
 </p>
 
-**Optischer Kerzen- und Broker-Ausführungsprüfer für Android — entwickelt mit Kotlin, Jetpack Compose, CameraX und Google ML Kit OCR, neu gestaltet im kontrastreichen Federal-Standard-Blue-Design von [Stock Clock One](https://github.com/ostrowto/stock-clock-one).**
+**Optischer Kerzen- und Broker-Ausführungsprüfer für Android — entwickelt mit Kotlin, Jetpack Compose, CameraX und Google ML Kit OCR, gestaltet im kontrastreichen Federal-Standard-Blue-Design.**
 
-Richten Sie ein Zweithandy mit Candle Tracker 2 auf den Handelschart eines anderen Geräts (`Trading 212`, `Revolut`, `XTB`, `TradingView` und weitere), um Kerzenschlusszeiten gegen die Referenzbörsenzeit zu prüfen, Einfrieren, Verdunkelungen und Sperrabfragen zu erkennen, freihändige Sprach-Schnappschüsse auszulösen und kommentierte Beweiskarten per E-Mail zu exportieren.
+**Zwei Geräte erforderlich:** Öffnen Sie den Handelschart (`Trading 212`, `Revolut`, `XTB`, `TradingView` und weitere) auf einem Gerät (**zweites Smartphone, Tablet oder PC-Monitor**) und halten bzw. befestigen Sie ein **zweites Android-Smartphone mit Candle Tracker 2 in einem leichten Winkel über diesem Bildschirm**. Die App prüft Kerzenschlusszeiten gegen die Referenzbörsenzeit, erkennt Einfrieren, Verdunkelungen und Sperrabfragen, löst freihändige Sprach-Schnappschüsse aus und exportiert kommentierte Beweiskarten per E-Mail.
 
 > **100 % englische App-Oberfläche** — alle HUD-Beschriftungen, Assistentenhinweise, Warnungen und exportierten Prüfberichte in der App sind auf Englisch gehalten.
 
@@ -16,10 +16,26 @@ Richten Sie ein Zweithandy mit Candle Tracker 2 auf den Handelschart eines ander
 
 ---
 
+## 📐 Funktionsweise — Aufbau mit zwei Geräten (erforderlich)
+
+Candle Tracker 2 überwacht einen anderen Bildschirm **rein optisch über die Rückkamera** (ohne Zugriff auf die Broker-App). Für den Betrieb werden daher **zwei getrennte Geräte** benötigt:
+
+1. **Gerät 1 — Chart-Bildschirm:** ein zweites Smartphone, ein Tablet oder ein Desktop-/Laptop-Monitor mit geöffnetem Kerzenchart und sichtbarer Kopfzeile (Asset-/Broker-Name).
+2. **Gerät 2 — Prüf-Smartphone:** ein Android-Smartphone mit **Candle Tracker 2**, das **in einem leichten Winkel** über dem Chart-Bildschirm gehalten oder auf einem kleinen Tischstativ befestigt wird.
+
+### Hinweise zur Ausrichtung
+
+- **Leichter Winkel (empfohlen ca. 15°–30°):** Neigen Sie das Prüf-Smartphone leicht über dem zweiten Smartphone, Tablet oder Monitor, statt es völlig flach und senkrecht über das Glas zu halten. So vermeiden Sie Spiegelungen, Blendung und Reflexionen von Deckenlampen.
+- **Abstand & Bildausschnitt:** In **Schritt 1 (OCR)** sollte die obere Kopfzeile vollständig sichtbar sein, damit Ticker und Broker automatisch erkannt werden. Danach wird die **rechte, gerade entstehende Kerze** im Fadenkreuz ausgerichtet.
+- **Helligkeit & Ruhemodus:** Stellen Sie die Helligkeit angenehm ein, deaktivieren Sie die automatische Bildschirmsperre auf dem Chart-Gerät und halten Sie das Prüf-Smartphone ruhig (für Prüfungen über 5–25 Minuten empfiehlt sich ein kleines Stativ oder ein Schwanenhals-Halter).
+- **Moiré vermeiden:** Falls bei einem PC-Monitor feine Wellenlinien erscheinen, ändern Sie Abstand oder Winkel um wenige Grad, bis die Kerzenkanten scharf sind.
+
+---
+
 ## ✨ Neuerungen in Candle Tracker 2
 
-- **Design- & Ergonomie-Angleichung an Stock Clock One (`CandleTrackerTheme.kt`):**
-  - Ersetzt das bisherige dunkle Neon-Grün-Design durch die exakte **Federal-Standard-Safety-/Highway-/Coast-Guard-Blue**-Palette (`#004472` Hintergrund, `#0F4267` Innenflächen, `#09568D` Karten & Dialoge, `#0090C7` / `#47ADD5` Cyan-Akzente, `#FFCC00` Kerzengold, `#2CF59B` Gewinn-Grün, `#FF6B78` Verlust-Koralle).
+- **Federal-Standard-Blue-Design & Ergonomie (`CandleTrackerTheme.kt`):**
+  - Kontrastreiche **Federal-Standard-Safety-/Highway-/Coast-Guard-Blue**-Palette (`#004472` Hintergrund, `#0F4267` Innenflächen, `#09568D` Karten & Dialoge, `#0090C7` / `#47ADD5` Cyan-Akzente, `#FFCC00` Kerzengold, `#2CF59B` Gewinn-Grün, `#FF6B78` Verlust-Koralle).
   - Einheitliche abgerundete Dialoge (`20.dp`) mit `1.5.dp`-Cyanrahmen (`#0090C7`), gleich hohe `42.dp`-Schnelltasten sowie saubere Randabstände (`statusBarsPadding` / `navigationBarsPadding`).
   - Neues adaptives App-Symbol im passenden Blau mit goldenem Fadenkreuzpunkt sowie grüner und korallenroter Kerze.
 - **Verbesserter Einrichtungsassistent & Sucher:**
@@ -85,7 +101,7 @@ flowchart TD
 
 ### Projektstruktur
 
-- `candletracker2/src/main/java/com/example/candletracker2/CandleTrackerTheme.kt` — `CtColors`-Palette und Material-3-Design angelehnt an Stock Clock One.
+- `candletracker2/src/main/java/com/example/candletracker2/CandleTrackerTheme.kt` — `CtColors`-Federal-Standard-Blue-Palette und Material-3-Design.
 - `candletracker2/src/main/java/com/example/candletracker2/MainActivity.kt` — CameraX-Pipeline, ML-Kit-OCR-Parser, 4-Stufen-Assistent, Doppel-Timer, Sprachsteuerung, Foto-Markierung, E-Mail-Berichtskarte und Compose-Oberfläche.
 - `candletracker2/src/main/res/drawable/ic_launcher_*.xml` — Adaptives Symbol in Highway-Blau mit Cyan-Rahmen, grünen/korallenroten Kerzen und goldenem Mittelpunkt.
 - `candletracker2/src/main/res/xml/file_paths.xml` — `FileProvider`-Freigabepfade für E-Mail-Anhänge.
@@ -141,7 +157,7 @@ Build, Installation, Berechtigungsvergabe, Kaltstart und absturzfreier Betrieb w
 
 ## 🔗 Verwandte Projekte
 
-- **[stock-clock-one](https://github.com/ostrowto/stock-clock-one)** — Dauerhaft aktiver NTP-Börsenuhr- & Live-NASDAQ/GPW-Monitor (Vorbild der Gestaltungssprache).
+- **[stock-clock-one](https://github.com/ostrowto/stock-clock-one)** — Dauerhaft aktiver NTP-Börsenuhr- & Live-NASDAQ/GPW-Monitor.
 - **[atomic-clock5](https://github.com/ostrowto/atomic-clock5)** — Mehrsprachige (`EN | DE | PL`) NTP-Wanduhr mit 16 deutschen Bundesländern.
 - **[atomic-clock6-weather](https://github.com/ostrowto/atomic-clock6-weather)** — Atomzeit-NTP-Uhr mit Wetteranzeige und regionalen Feiertagen.
 - **[lg-tv-clock5](https://github.com/ostrowto/lg-tv-clock5)** — LG-webOS-TV-Vollbilduhr (`IPK`).
